@@ -1,0 +1,64 @@
+#  Coinshuffle server requirements
+
+## General server requirements
+
+Server should be able to set up SSL(version?) connection between client and server. 
+Server should use protobuf [specification](https://github.com/yurkazaytsev/coinshuffle/blob/master/protobuf/message.proto) for messages. Server should accept and receive only messages of such type. 
+
+## Enter the shuffling pool
+
+After the SSL connection is established, client should send to server the message, containing only the `verification key` of the player. This message should be unsigned:
+```python
+packet {
+  from_key {
+    key: "verification key value"
+  }
+} 
+```
+
+If all is good with verification key, server should send back the empty message with session value and the number in the pool. 
+```python
+packet {
+  session: "some session UUID"
+  number: number_in_the_pool
+} 
+```
+If something going wrong with handshake, server should send the blame message and force to close connection:
+
+```python
+packet {
+  message {
+    blame{
+      reason: INVALIDFORMAT
+    } 
+ {
+} 
+```
+
+## Broadcast and unicast messages to the players
+
+After the client is registred to be a player (it have a `session uuid` and number in the pool)
+it switched to the game mode and can send and accept messages. THere are two types of messages 'broadcast' and 
+'unicast'. 'broadcast' messages is messages for everyone in the pool and `unicast` messages is only from one player to another
+
+Everytime when server accept the message from some of the client is should check:
+
+- if the message have valid session uuid
+- if the message have valid verification key
+- if the message have valid number
+- if the message have valid 'from_key' field
+- if the message have valid or _null_ 'to_key' field
+
+If the message have _null_ value for 'to_key' field, it means that it should be broadcasted for every pool member
+If the message have not null value for 'to_key' is should be unicasted to the specified player in the protocol
+
+## Blame messages
+
+Will be updated later
+
+## Exit from shufflung pool
+
+If everything goes goods client should close connection by itself
+
+
+
