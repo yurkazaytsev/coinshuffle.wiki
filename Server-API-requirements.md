@@ -3,7 +3,7 @@
 ## General server requirements
 
 Server should be able to set up SSL(version?) connection between client and server. 
-Server should use protobuf [specification](https://github.com/yurkazaytsev/coinshuffle/blob/master/protobuf/message.proto) for messages. Server should accept and receive only messages of such type. 
+Server should use protobuf [specification](https://github.com/yurkazaytsev/coinshuffle/blob/master/protobuf/message.proto) for messages. Server should accept and receive only messages of such type. The messages should have a stop-symbol (&#9166;) in the end of the string. 
 
 ## Enter the shuffling pool
 
