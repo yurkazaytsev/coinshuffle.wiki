@@ -56,6 +56,23 @@ If the message have not null value for 'to_key' is should be unicasted to the sp
 
 Will be updated later
 
+## Lossing the connection
+
+If one of the player loose connection (close the session) during the round of coinshuffling players should begin new Round without missing player.
+
+Server should send the ndw incoming message. 
+
+```python
+packet {
+  session: "some session UUID"
+  number: number_in_the_pool
+  message:{
+    str:"New round"
+  }  
+} 
+```
+
+
 ## Exit from shufflung pool
 
 If everything goes goods client should close connection by itself
