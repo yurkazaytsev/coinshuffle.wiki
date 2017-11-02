@@ -37,29 +37,10 @@ packet {
 ## Forming the pool
 
 Server should be able to form the pools of a players of fixed size `N`. Every player who send proper entering message should be added to the current pool. After the pool reach it's limit (`N`) it should broadcast the special message in the sockets in the pool:
-```
+```python
 packet {
   packet {
-    number: 1
-    from_key {
-      key: "first key"
-    }
-  }
-}
-packet {
-  packet {
-    number: 2
-    from_key {
-      key: "second key"
-    }
-  }
-}
-packet {
-  packet {
-    number: 3
-    from_key {
-      key: "last key"
-    }
+    phase: ANNOUNCEMENT
   }
 }
 ``` 
