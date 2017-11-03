@@ -41,6 +41,8 @@ Server should be able to form the pools of a players of fixed size `N`. Every pl
 packet {
   packet {
     phase: ANNOUNCEMENT
+    number: number_of_players
+
   }
 }
 ``` 
