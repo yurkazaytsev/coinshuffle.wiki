@@ -27,7 +27,9 @@ Player initial state configured by the next patameters and objects:
 * `addr_new` is a players outcome address for the joint transaction
 * `change` is players change address for the joint transaction
 
-The protocol not specified the full interface of the object used in the implementation but it expect the used objects to have some methods and properties. Description of such properties described below:
+The protocol not specified the full interface of the object used in the implementation but it expect the used objects to have some methods and properties. Description of such properties described below.
+
+Succesfull final state represent the properly made multiple inputs and outputs transaction for bitcoin network. Unsuccessfull final state represent the fail during the making of multiple input transaction.
 
 ## Requirement for the objects
 
@@ -76,6 +78,9 @@ Messages are prepared for sending with serialization:
 Messages parsed from string with deserialization:
 `messages.packets.ParseFromString(string)`
 
+This simpliest way for making this object is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
+
+
 ### Inchan object and Outchan object
 
 Inchan object should be able to receive the messages with method:
@@ -92,12 +97,26 @@ Inchan object should not block Outchan object and vice versa
 
 Logchan object should send data to log with `logchan.send()` method.
 
-###
+### Singin key object
 
-This simpliest way for use this method is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
+Sign key object should be able to sign the message with method:
+
+`sk.sign(message)`
+
+and verify the message with its signature 
+`sk.verify_messafe(signature, message)`
 
 Succesfull final state represent the properly made multiple inputs and outputs transaction for bitcoin network. Unsuccessfull final state represent the fail during the making of multiple input transaction.
 
+## Using the protocol
 
+Protocol implemented as a class. Make the object with constructor
+```
+protocol = Round(coin, crypto, messages, inchan, outchan, logchan , session , phase, amount, fee, sk, players, addr_new, change)
+``` 
 
+And start the protocol evoluation with method
+```
+protocol.protocol_definition()
+```
   
