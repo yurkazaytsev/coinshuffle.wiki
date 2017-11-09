@@ -25,8 +25,30 @@ Player initial state configured by the next patameters and objects:
 * `sk` is a player signing key object for signing the messages and transaction
 * `players` is an dictionary (associative array, kv-storage) where keys correspond to the number of player in the pool and value correspond to players verification key
 * `addr_new` is a players outcome address for the joint transaction
+* `change` is players change address for the joint transaction
 
-  
+The protocol not specified the full interface of the object used in the implementation but it expect the used objects to have some methods and properties. Description of such properties described below:
+
+## Requirement for the objects
+
+### Coin object  
+
+Coin object should be able to make the following:
+
+* `coin.address(public_kye)` - this method should get an wallet address from players public key
+* `coin.sufficient_funds(address, amount)` - this method should check for sufficient amount of funds in output with selected address
+* `coin.check_double_spend(transaction)` - this method should check for possible double spend from inputs in transaction  
+* `coin.make_transaction(amount, fee, inputs, outputs, changes)` - this method should prepare the transaction with selscted amount and fee for the inputs, outputs and change outputs for players. inputs, and changes is expect to be dictionary with players verification keys as a keys and addresses as a values. Outputs in supposed to be vector or set.    
+
+### Crypto object
+
+Crtypto object should be able to make the following:
+* `crypto.generate_the_key_pair()` - this method should generate the Ecnryption\Decryption key pair
+* `crytpo.export_public_key()` - this method should get the public (Encryption) key from the generated key pair
+* `crypto.encrypt(message , pubkey)` - this method should encrypt the message with public key (`pubkey`)
+* `crypto.decrypt(message)` - this method should decrypt message from ciphertext. It raise an exception if decryption is failed
+ 
+   
 
 Succesfull final state represent the properly made multiple inputs and outputs transaction for bitcoin network. Unsuccessfull final state represent the fail during the making of multiple input transaction.
 
