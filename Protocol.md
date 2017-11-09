@@ -61,13 +61,21 @@ Messages object should have the following methods:
 * `messages.clear_packets()` - clear the all packets in the message
 * `messages.shuffle_packets()` -  shuffle the packets in the message
 * `messages.get_session()` - get the session value from the _last_ packet
-* `messages.get_number()` -
-* `messages.get_hash()` -
-* `messages.get_address()`
-* `messages.get_phase()`
-* `messages.get_from_key()`
-* `messages.get_to_key()`
-* `messages.get_encryption_key()`
+* `messages.get_number()` - get the number value from the _last_ packet
+* `messages.get_hash()` - get the hash value from the _last_ packet
+* `messages.get_address()`- get the address value from the _last_ packet
+* `messages.get_phase()` - get the phase value from the _last_ packet
+* `messages.get_from_key()` - get the from_key value from the _last_ packet
+* `messages.get_to_key()` - get the to_key value from the _last_ packet
+* `messages.get_encryption_key()` - get the encryption key from the _last_ packet
+* `messages.form_the_last_packet(sk, session, number, vk_from, vk_to, phase)` - form the packet for the send. `sk` is a singing key object. `session` is a session value, `number` is a number value, `vk_from` is a sender verification key, `vk_to` is a receiver verifivation key. If `vk_to` is set to `None` than message broadcasted for all players in the pool. `phase` is a phase of the protocol
+* `messages.form_all_packets(sk, session, number, vk_from, vk_to, phase)` - form all packets for the send. `sk` is a singing key object. `session` is a session value, `number` is a number value, `vk_from` is a sender verification key, `vk_to` is a receiver verifivation key. If `vk_to` is set to `None` than message broadcasted for all players in the pool. `phase` is a phase of the protocol
+
+Messages are prepared for sending with serialization:
+*messages.packets.SerializeToString()*
+Messages parsed from string with deserialization:
+*messages.packets.ParseFromString(string)*
+
 
 This simpliest way for use this method is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
 
