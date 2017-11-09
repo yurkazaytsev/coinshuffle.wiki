@@ -79,14 +79,20 @@ Messages parsed from string with deserialization:
 ### Inchan object and Outchan object
 
 Inchan object should be able to receive the messages with method:
-`incah.recv()`
+
+```incah.recv()```
 
 Outchan object should be able to send the messages with method
-`outchan.send()`
+
+```outchan.send()```
 
 Inchan object should not block Outchan object and vice versa
 
-###  
+### logchan
+
+Logchan object should send data to log with `logchan.send()` method.
+
+###
 
 This simpliest way for use this method is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
 
