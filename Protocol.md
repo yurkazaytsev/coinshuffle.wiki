@@ -48,7 +48,28 @@ Crtypto object should be able to make the following:
 * `crypto.encrypt(message , pubkey)` - this method should encrypt the message with public key (`pubkey`)
 * `crypto.decrypt(message)` - this method should decrypt message from ciphertext. It raise an exception if decryption is failed
  
-   
+### Messages object
+
+Messages object should have the following fields:   
+* `messages.packets` -  represent the object of sequence of packets in the message
+* `messages.phases` -  represent the aliases for the phases of the protocol
+
+Messages object should have the following methods:
+* `messages.add_encryption_key(ek, change)` - add a packet which is contain encryption key (ek) and a change address.
+* `messages.add_str(string)` - add a packet which contain the string
+* `messages.add_hash(hash_value)` - add a packet with hash_value. 
+* `messages.clear_packets()` - clear the all packets in the message
+* `messages.shuffle_packets()` -  shuffle the packets in the message
+* `messages.get_session()` - get the session value from the _last_ packet
+* `messages.get_number()` -
+* `messages.get_hash()` -
+* `messages.get_address()`
+* `messages.get_phase()`
+* `messages.get_from_key()`
+* `messages.get_to_key()`
+* `messages.get_encryption_key()`
+
+This simpliest way for use this method is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
 
 Succesfull final state represent the properly made multiple inputs and outputs transaction for bitcoin network. Unsuccessfull final state represent the fail during the making of multiple input transaction.
 
