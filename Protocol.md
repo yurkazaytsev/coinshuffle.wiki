@@ -72,10 +72,21 @@ Messages object should have the following methods:
 * `messages.form_all_packets(sk, session, number, vk_from, vk_to, phase)` - form all packets for the send. `sk` is a singing key object. `session` is a session value, `number` is a number value, `vk_from` is a sender verification key, `vk_to` is a receiver verifivation key. If `vk_to` is set to `None` than message broadcasted for all players in the pool. `phase` is a phase of the protocol
 
 Messages are prepared for sending with serialization:
-*messages.packets.SerializeToString()*
+`messages.packets.SerializeToString()`
 Messages parsed from string with deserialization:
-*messages.packets.ParseFromString(string)*
+`messages.packets.ParseFromString(string)`
 
+### Inchan object and Outchan object
+
+Inchan object should be able to receive the messages with method:
+`incah.recv()`
+
+Outchan object should be able to send the messages with method
+`outchan.send()`
+
+Inchan object should not block Outchan object and vice versa
+
+###  
 
 This simpliest way for use this method is to use google.protobuf specification. Some methods for Messages object are taken directly from it. 
 
