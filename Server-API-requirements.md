@@ -67,7 +67,28 @@ If the message have not null value for 'to_key' is should be unicasted to the sp
 
 ## Blame messages
 
-Will be updated later
+In the Blame phase players can exclude unreliable player from the pool.
+If server got `n-1` messages from players to exclude player with verification key `excluded_key` then the player with this verifikation key should be excluded. The message should be in the following form:
+
+```python
+packet {
+  packet {
+    session: "session"
+    from_key {
+      key: "from_key"
+    }
+    phase: BLAME
+    message {
+      blame {
+        reason: LIAR
+        accused {
+          key: "excluded_key"
+        }
+      }
+    }
+  }
+}
+```
 
 ## Lossing the connection
 
