@@ -7,12 +7,13 @@ Server should use protobuf [specification](https://github.com/yurkazaytsev/coins
 
 ## Enter the shuffling pool
 
-After the SSL connection is established, client should send to server the message, containing only the `verification key` of the player. This message should be unsigned:
+After the SSL connection is established, client should send to server the message, containing only the `verification key` of the player and the and desired amount of shuffling coins in satoshi. This message should be unsigned:
 ```python
 packet {
   from_key {
     key: "verification key value"
   }
+  registration: amount
 } 
 ```
 
