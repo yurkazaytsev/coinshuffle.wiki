@@ -13,7 +13,8 @@ packet {
   from_key {
     key: "verification key value"
   }
-  registration: amount
+  registration: {
+   amount: value_in_satoshis
 } 
 ```
 
